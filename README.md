@@ -1,12 +1,14 @@
 # Partner Portal Web Application
 
+[![Deploy to GitHub Pages](https://github.com/arcain0s/partner-portal/actions/workflows/deploy.yml/badge.svg)](https://github.com/arcain0s/partner-portal/actions/workflows/deploy.yml)
+
 A production-quality partner portal built with React, TypeScript, Vite, and Tailwind CSS.
 
 ## 🌐 Live Demo
 
 **[View Live Application](https://arcain0s.github.io/partner-portal/)**
 
-The application is automatically deployed to GitHub Pages on every push to the main branch.
+The application is automatically deployed to GitHub Pages on every push.
 
 ## Features
 
