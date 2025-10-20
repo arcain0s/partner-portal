@@ -1,73 +1,184 @@
-# React + TypeScript + Vite
+# Partner Portal Web Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A production-quality partner portal built with React, TypeScript, Vite, and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Core Functionality
+- **Authentication System**: Secure login with session management
+- **Dashboard**: Real-time metrics, charts, and customer insights
+- **Organization Management**: Manage partner organizations (Admin only)
+- **Subscription Management**: View and manage billing details
+- **Customer Access**: Handle customer accounts and permissions
+- **Marketplace**: Product listings with sales analytics
+- **Resources**: Documentation, guides, and downloads
+- **Reports**: Generate and download performance reports
+- **Support Center**: Ticketing system and FAQs
 
-## React Compiler
+### Technical Features
+- **Dark Mode**: Automatic theme switching with user preference detection
+- **Responsive Design**: Works seamlessly on mobile, tablet, and desktop
+- **Role-Based Access**: Admin vs Standard partner permissions
+- **Type Safety**: Full TypeScript implementation
+- **Loading States**: Elegant loading indicators throughout
+- **Error Handling**: Comprehensive error boundaries and messages
+- **Modern UI**: Clean, professional Material Design-inspired interface
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- **React 19** - UI library
+- **TypeScript** - Type safety
+- **Vite 7** - Fast build tool and dev server
+- **Tailwind CSS v4** - Utility-first styling
+- **React Router 7** - Client-side routing
+- **Lucide React** - Beautiful icons
+- **Context API** - State management (Auth & Theme)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Prerequisites
+- Node.js 18+
+- npm or yarn
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The app will be available at `http://localhost:5173`
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Build for Production
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+# Create optimized production build
+npm run build
+
+# Preview production build
+npm run preview
 ```
+
+## Demo Credentials
+
+Use these credentials to test different user roles:
+
+**Admin User:**
+- Email: `admin@example.com`
+- Password: `password`
+- Access: All features including Organizations
+
+**Standard Partner:**
+- Email: `partner@example.com`
+- Password: `password`
+- Access: Standard features (Organizations hidden)
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── auth/           # Authentication components
+│   ├── common/         # Reusable components (Loading, Error)
+│   ├── dashboard/      # Dashboard-specific components
+│   └── layout/         # Layout components (Sidebar, Header)
+├── contexts/
+│   ├── AuthContext.tsx # Authentication state management
+│   └── ThemeContext.tsx # Dark mode state management
+├── data/
+│   └── mockData.ts     # Mock data for demo
+├── pages/              # Route pages
+│   ├── Login.tsx
+│   ├── Dashboard.tsx
+│   ├── Organizations.tsx
+│   └── ...
+├── types/              # TypeScript type definitions
+├── App.tsx             # Main app with routing
+└── main.tsx           # App entry point
+```
+
+## Key Features Explained
+
+### Authentication
+The app uses Context API for auth state with localStorage persistence. Login is mocked but structured for easy API integration.
+
+### Dark Mode
+System preference detection with manual toggle. Theme persists across sessions.
+
+### Responsive Design
+Mobile-first approach with:
+- Collapsible sidebar on mobile
+- Responsive tables and grids
+- Touch-friendly interactions
+
+### Role-Based Access
+Admin users see additional menu items (Organizations). Easily extensible for more granular permissions.
+
+## Customization
+
+### Colors
+Edit `tailwind.config.js` to customize the color scheme:
+```js
+theme: {
+  extend: {
+    colors: {
+      primary: {...},
+      // Add custom colors
+    }
+  }
+}
+```
+
+### Mock Data
+Update `src/data/mockData.ts` to change demo data.
+
+### API Integration
+Replace mock auth in `src/contexts/AuthContext.tsx` with real API calls:
+```typescript
+const login = async (email: string, password: string) => {
+  const response = await fetch('/api/login', {
+    method: 'POST',
+    body: JSON.stringify({ email, password })
+  });
+  const user = await response.json();
+  // ... handle response
+};
+```
+
+## Development
+
+```bash
+# Run dev server with hot reload
+npm run dev
+
+# Run type checking
+npm run tsc
+
+# Run linter
+npm run lint
+
+# Build for production
+npm run build
+```
+
+## Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+
+## License
+
+MIT
+
+## Contributing
+
+Contributions are welcome! Please open an issue or submit a pull request.
+
+---
+
+Built with ❤️ using React, TypeScript, and Tailwind CSS
