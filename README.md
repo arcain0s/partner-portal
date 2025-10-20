@@ -2,6 +2,12 @@
 
 A production-quality partner portal built with React, TypeScript, Vite, and Tailwind CSS.
 
+## 🌐 Live Demo
+
+**[View Live Application](https://arcain0s.github.io/partner-portal/)**
+
+The application is automatically deployed to GitHub Pages on every push to the main branch.
+
 ## Features
 
 ### Core Functionality
@@ -163,6 +169,23 @@ npm run lint
 # Build for production
 npm run build
 ```
+
+## Deployment
+
+### GitHub Pages (Automatic)
+
+The application is configured to automatically deploy to GitHub Pages when you push to your branch.
+
+**Setup Steps:**
+1. Go to your GitHub repository settings
+2. Navigate to **Pages** in the sidebar
+3. Under "Build and deployment":
+   - Source: Select **GitHub Actions**
+4. Push your code - the workflow will automatically build and deploy
+
+Your site will be available at: `https://[your-username].github.io/partner-portal/`
+
+The deployment workflow is located at `.github/workflows/deploy.yml` and runs automatically on every push.
 
 ## Browser Support
 
