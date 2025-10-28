@@ -3,7 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
-      - claude/partner-portal-setup-011CUKGSJvyRJUyYEug5oFkp
+      - claude/verify-github-pages-011CUZVN6NdRcuvmGJoXnHvg
+      - main
   workflow_dispatch:
 
 permissions:
